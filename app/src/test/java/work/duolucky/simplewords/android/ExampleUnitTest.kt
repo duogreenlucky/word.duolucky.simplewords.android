@@ -1,4 +1,4 @@
-package com.duolucky.simplewords
+package work.duolucky.simplewords.android
 
 import org.junit.Test
 

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.duolucky.simplewords"
+    namespace = "work.duolucky.simplewords.android"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.duolucky.simplewords"
+        applicationId = "work.duolucky.simplewords.android"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

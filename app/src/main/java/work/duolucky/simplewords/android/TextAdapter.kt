@@ -1,9 +1,9 @@
-package com.duolucky.simplewords
+package work.duolucky.simplewords.android
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.duolucky.simplewords.databinding.RowTextBinding
+import work.duolucky.simplewords.android.databinding.RowTextBinding
 
 class TextAdapter(
     private val list: List<String>,

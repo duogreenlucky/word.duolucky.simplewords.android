@@ -1,4 +1,4 @@
-package com.duolucky.simplewords
+package work.duolucky.simplewords.android
 
 import android.os.Bundle
 import android.util.Log
@@ -8,7 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import com.duolucky.simplewords.databinding.ActivityAddWordBinding
+import work.duolucky.simplewords.android.R
+import work.duolucky.simplewords.android.databinding.ActivityAddWordBinding
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.firestore

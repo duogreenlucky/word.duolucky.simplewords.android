@@ -1,4 +1,4 @@
-package com.duolucky.simplewords
+package work.duolucky.simplewords.android
 
 import android.content.Intent
 import android.os.Bundle
@@ -8,7 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import com.duolucky.simplewords.databinding.ActivityMainBinding
+import work.duolucky.simplewords.android.R
+import work.duolucky.simplewords.android.databinding.ActivityMainBinding
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

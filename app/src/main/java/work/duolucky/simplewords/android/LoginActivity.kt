@@ -1,4 +1,4 @@
-package com.duolucky.simplewords
+package work.duolucky.simplewords.android
 
 import android.os.Bundle
 import android.util.Log
@@ -10,13 +10,15 @@ import androidx.credentials.Credential
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.lifecycle.lifecycleScope
-import com.duolucky.simplewords.databinding.ActivityLoginBinding
+import work.duolucky.simplewords.android.databinding.ActivityLoginBinding
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.launch
 import androidx.credentials.CredentialManager
+import androidx.credentials.exceptions.GetCredentialException
+import work.duolucky.simplewords.android.R
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 
 class LoginActivity : AppCompatActivity() {
@@ -83,7 +85,7 @@ class LoginActivity : AppCompatActivity() {
                     request = request
                 )
                 handleSignIn(result.credential)
-            } catch (e: androidx.credentials.exceptions.GetCredentialException) {
+            } catch (e: GetCredentialException) {
                 log("loginWithGoogle Error:\n$e")
             }
         }
