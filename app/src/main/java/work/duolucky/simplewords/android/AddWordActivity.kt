@@ -16,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import work.duolucky.simplewords.android.dialog.LoadingDialog
 
 class AddWordActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddWordBinding
@@ -40,6 +41,8 @@ class AddWordActivity : AppCompatActivity() {
                 saveWord()
             } else if (binding.activityAddWordTypeRadioBtnWordlist.isChecked) {
                 createWordlist()
+            } else if (binding.activityAddWordTypeRadioBtnWordUpdate.isChecked) {
+                updateWord()
             } else {
                 Toast.makeText(
                     this,
@@ -54,10 +57,17 @@ class AddWordActivity : AppCompatActivity() {
     fun saveWord() {
         var wordID = binding.activityAddWordWordIDInput.editText?.text.toString()
         val word = binding.activityAddWordWordInput.editText?.text.toString()
+        val wordPronunciation = binding.activityAddWordWordPronunciationInput.editText?.text.toString()
         val translate = binding.activityAddWordTranslateInput.editText?.text.toString()
         val dir = binding.activityAddWordDirInput.editText?.text.toString()
         val category = binding.activityAddWordCategoryInput.editText?.text.toString()
         val wordlistID = binding.activityAddWordWordlistIDInput.editText?.text.toString()
+
+        //show Loading Dialog
+        var loadingDL = LoadingDialog(
+            this,
+            "檢查中...")
+        loadingDL.show()
 
         lifecycleScope.launch {
             //Get dir
@@ -105,6 +115,8 @@ class AddWordActivity : AppCompatActivity() {
                 log("wordID: $wordID")
                 if (!checkIsIn.exists()) {
                     withContext(Dispatchers.Main) {
+                        loadingDL.dismiss()
+
                         Toast.makeText(
                             this@AddWordActivity,
                             "找不到這個單字ID",
@@ -114,6 +126,16 @@ class AddWordActivity : AppCompatActivity() {
                     return@launch
                 }
             } else {
+                //update loadingDialog Text
+                withContext(Dispatchers.Main) {
+                    loadingDL.dismiss()
+                    loadingDL = LoadingDialog(
+                        this@AddWordActivity,
+                        "上傳中..."
+                    )
+                    loadingDL.show()
+                }
+
                 val timeStamp = System.currentTimeMillis()
                 val uidBack5 = userID.takeLast(5)
                 wordID = "$uidBack5-$timeStamp"
@@ -124,6 +146,7 @@ class AddWordActivity : AppCompatActivity() {
                     .set(
                         hashMapOf(
                             "word" to word,
+                            "pronunciation" to wordPronunciation,
                             "tl" to translate,
                             "category" to category,
                             "addUser" to userID
@@ -141,9 +164,12 @@ class AddWordActivity : AppCompatActivity() {
 
             //update UI
             withContext(Dispatchers.Main) {
-                binding.activityAddWordWordInput.editText?.setText("")
-                binding.activityAddWordTranslateInput.editText?.setText("")
                 binding.activityAddWordWordIDInput.editText?.setText("")
+                binding.activityAddWordWordInput.editText?.setText("")
+                binding.activityAddWordWordPronunciationInput.editText?.setText("")
+                binding.activityAddWordTranslateInput.editText?.setText("")
+
+                loadingDL.dismiss()
 
                 Toast.makeText(
                     this@AddWordActivity,
@@ -152,43 +178,120 @@ class AddWordActivity : AppCompatActivity() {
                 ).show()
             }
         }
+    }
 
+    fun updateWord() {
+        var loadingDL = LoadingDialog(
+            this,
+            "檢查中..."
+        )
+        loadingDL.show()
 
+        lifecycleScope.launch {
+            val wordID = binding.activityAddWordWordIDInput.editText?.text.toString()
+            val word = binding.activityAddWordWordInput.editText?.text.toString()
+            val wordPronunciation = binding.activityAddWordWordPronunciationInput.editText?.text.toString()
+            val translate = binding.activityAddWordTranslateInput.editText?.text.toString()
+            val category = binding.activityAddWordCategoryInput.editText?.text.toString()
 
-
-        /*lifecycleScope.launch {
-            //write word to Firestore
-            fbFS
+            //check word is in
+            val checkIsIn = fbFS
                 .collection("Words")
                 .document(wordID)
-                .set(
-                    hashMapOf(
-                        "word" to word,
-                        "tl" to translate,
-                        "category" to category,
-                        "addUser" to userID
-                    )
-                ).await()
-            //write word dir to realtime database
-            //get this dir all amount
-            val amount = clDir.get().await().childrenCount
-            //write
-            clDir
-                .child("$amount")
-                .setValue(wordID).await()
+                .get().await()
+            log("wordID: $wordID")
+            if (!checkIsIn.exists()) {
+                withContext(Dispatchers.Main) {
+                    loadingDL.dismiss()
 
-            //update UI
+                    Toast.makeText(
+                        this@AddWordActivity,
+                        "找不到這個單字ID",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+                return@launch
+            }
+
+            //check word add user if correct
+            val addUserID = checkIsIn.getString("addUser") ?: ""
+            if (addUserID != userID) {
+                withContext(Dispatchers.Main) {
+                    loadingDL.dismiss()
+
+                    Toast.makeText(
+                        this@AddWordActivity,
+                        "你不是這個單字的新增者",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+
+            //update word
+            //update loadingDialog Text
             withContext(Dispatchers.Main) {
-                binding.activityAddWordWordInput.editText?.setText("")
-                binding.activityAddWordTranslateInput.editText?.setText("")
+                loadingDL.dismiss()
+                loadingDL = LoadingDialog(
+                    this@AddWordActivity,
+                    "上傳中..."
+                )
+                loadingDL.show()
+            }
+
+            //write word to Firestore
+            val updateItem = mutableMapOf<String, Any>()
+            if (word != "") {
+                updateItem["word"] = word
+            }
+            if (wordPronunciation != "") {
+                updateItem["pronunciation"] = wordPronunciation
+            }
+            if (translate != "") {
+                updateItem["tl"] = translate
+            }
+            if (category != "") {
+                updateItem["category"]
+            }
+            if (updateItem.isNotEmpty()) {
+                withContext(Dispatchers.Main) {
+                    loadingDL.dismiss()
+                    loadingDL = LoadingDialog(
+                        this@AddWordActivity,
+                        "上傳中..."
+                    )
+                    loadingDL.show()
+                }
+
+                fbFS
+                    .collection("Words")
+                    .document(wordID)
+                    .update(updateItem).await()
+
+                withContext(Dispatchers.Main) {
+                    binding.activityAddWordWordIDInput.editText?.setText("")
+                    binding.activityAddWordWordInput.editText?.setText("")
+                    binding.activityAddWordWordPronunciationInput.editText?.setText("")
+                    binding.activityAddWordTranslateInput.editText?.setText("")
+                    binding.activityAddWordCategoryInput.editText?.setText("")
+
+                    loadingDL.dismiss()
+
+                    Toast.makeText(
+                        this@AddWordActivity,
+                        "單字更新成功",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            } else {
+                loadingDL.dismiss()
 
                 Toast.makeText(
                     this@AddWordActivity,
-                    "單字新增成功",
+                    "沒有需更新的項目",
                     Toast.LENGTH_SHORT
                 ).show()
             }
-        }*/
+        }
     }
 
     //create a new wordlist to cloud

@@ -23,6 +23,8 @@
         android:text="儲存"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:textColor="?attr/colorOnPrimary"
+        app:iconTint="?attr/colorPrimary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -51,15 +53,22 @@
 
                 <RadioButton
                     android:id="@+id/activityAddWord_TypeRadioBtnWord"
-                    android:text="單字"
+                    android:text="新增單字"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <RadioButton
+                    android:id="@+id/activityAddWord_TypeRadioBtnWordUpdate"
+                    android:text="更新單字"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
                 <RadioButton
                     android:id="@+id/activityAddWord_TypeRadioBtnWordlist"
-                    android:text="單字集"
+                    android:text="新增單字集"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
+
             </RadioGroup>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -91,12 +100,26 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/activityAddWord_translateInput"
+                android:id="@+id/activityAddWord_wordPronunciationInput"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/activityAddWord_wordInput">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="發音" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/activityAddWord_translateInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/activityAddWord_wordPronunciationInput">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:layout_width="match_parent"
