@@ -46,10 +46,12 @@ dependencies {
     implementation(libs.androidx.legacy.support.v4)
     implementation(libs.androidx.recyclerview)
     implementation(libs.googleid)
-    implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
+    //Material Design
+    implementation("com.google.android.material:material:1.14.0")
 
     //Firebase API
     implementation(platform("com.google.firebase:firebase-bom:33.10.0"))

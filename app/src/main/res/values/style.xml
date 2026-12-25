@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="SW"/>
+    <style name="SW.Button">
+        <item name="iconTint"></item>
+    </style>
+</resources>

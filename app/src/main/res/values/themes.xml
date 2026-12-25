@@ -1,8 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.SimpleWords" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.SimpleWords" parent="Theme.Material3Expressive.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="android:colorBackground">?attr/colorSurface</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor" tools:ignore="DuplicateDefinition">
+            @android:color/transparent
+        </item>
+        <item name="android:navigationBarColor" tools:ignore="DuplicateDefinition">
+            @android:color/transparent
+        </item>
     </style>
 
     <style name="Theme.SimpleWords" parent="Base.Theme.SimpleWords" />
